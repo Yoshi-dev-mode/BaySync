@@ -1,33 +1,59 @@
-# BaySync pilot demo
+<div align="center">
+  <img src="./app/icon.svg" width="72" height="72" alt="BaySync bus logo">
+  <h1>BaySync</h1>
+  <p><strong>Find the right bus. Head to the right bay.</strong></p>
+  <p>A mobile-friendly boarding prototype for Batangas City Grand Terminal.</p>
+  <p>
+    <img src="https://img.shields.io/badge/Next.js-16-123d31?style=flat-square&amp;logo=nextdotjs&amp;logoColor=white" alt="Next.js 16">
+    <img src="https://img.shields.io/badge/Node.js-22-30654d?style=flat-square&amp;logo=nodedotjs&amp;logoColor=white" alt="Node.js 22">
+    <img src="https://img.shields.io/badge/Status-Thesis%20prototype-406d56?style=flat-square" alt="Thesis prototype">
+  </p>
+  <p><strong><a href="https://bay-sync-six.vercel.app/">Open the live demo ↗</a></strong> · <a href="#try-the-pilot">Demo walkthrough</a> · <a href="#run-locally">Local setup</a></p>
+</div>
 
-BaySync is a Next.js App Router website that presents an interactive mockup of the proposed Android passenger app for Batangas City Grand Terminal. The desktop presentation stays in one viewport, with scrolling inside the phone preview. On phones, the app fills the screen. The startup animation respects the device's reduced-motion setting.
+---
+
+## What BaySync shows
+
+BaySync explores how a commuter could check whether a bus is at the terminal and see where to board. The desktop site pairs an operator pitch with an interactive phone preview. On mobile, the preview fills the screen.
+
+| View | What you can do |
+| --- | --- |
+| **Bus board** | Search by destination, operator, or bay. Open a bay to see its status, route, elapsed dwell time, and historical dwell reference. |
+| **Operators** | Search 11 names drawn from published terminal and city records. |
+| **Saved** | Reopen routes saved on your device. |
+| **Activity** | Review bay events and simulated alerts for routes you follow. |
+
+## Try the pilot
+
+1. **Find a bus.** Search `PITX–ACTEX` and open Bay 1 to see the verified route and how long the bus has been at the bay.
+2. **Advance the simulation.** Select **Next event** beside the phone on desktop or inside **Activity** on mobile. Watch Bay 2 detect a bus whose route cannot be verified.
+3. **Watch the placard change.** Bay 1 switches to PITX via Interior while its dwell clock continues. Open the route and follow alerts to see the next departure notification.
+4. **Replay the outage.** BaySync holds the last verified reading while the node is offline. After reconnection, the departure appears with its original timestamp. Continue until Cubao is confirmed at Bay 2.
+
+**Reset** restarts the scenario and keeps your saved routes and alert preferences.
+
+> [!NOTE]
+> This is a browser-based thesis prototype of a proposed Android passenger app. Bay assignments, route activity, dwell times, and notifications are simulated. Operator names come from public records and do not imply pilot participation or current service. Hardware telemetry and push notifications are outside this demo.
 
 ## Run locally
 
-With Node.js 22 installed, run these from the extracted project directory.
+Use **Node.js 22.x** and npm. The demo runs without environment variables.
 
-```bash
-npm install
+~~~bash
+git clone https://github.com/Yoshi-dev-mode/BaySync.git
+cd BaySync
+npm ci
 npm run dev
-```
+~~~
 
-Open [http://localhost:3000](http://localhost:3000). Run `npm test` for the pilot scenario checks and `npm run build` to verify the production build.
+Open [localhost:3000](http://localhost:3000). Use `npm test` to check the simulated bay events and `npm run build` to compile a production build.
 
-## Deploy to Vercel
+### Deploy to Vercel
 
-Push the extracted project to a Git repository and import that repository into Vercel. Use the **Next.js** framework preset and **Node.js 22.x**. If the project lives inside a larger repository, set the Root Directory to the folder that contains this `package.json`. Leave the build settings at their defaults and deploy. The demonstration requires zero environment variables.
+Import the repository into Vercel with the **Next.js** preset and **Node.js 22.x**. Set the root directory to the folder containing `package.json`.
 
-## Present the pilot
-
-1. Open Bay 1 and show the verified route, current dwell, and historical dwell reference. Search `PITX–ACTEX` to show route-specific filtering.
-2. Select **Next event** beside the preview on desktop or in **Activity** on mobile. Bay 2 moves from verifying to occupied with an unknown route. Use **Bus board** to inspect each change.
-3. Advance to the placard swap. Bay 1 switches to PITX via Interior while its dwell start stays the same. Open Bay 1 and follow alerts for the Interior route.
-4. Advance through the outage and reconnection. The app freezes Bay 1’s last reading while the event is queued. After reconnection, the departure appears with the original timestamp and generates a demo alert for the followed route.
-5. Continue until Cubao is confirmed in Bay 2. **Reset** restarts the timeline and preserves locally saved preferences. Open **Operators** to browse and search the public operator directory.
-
-Bay assignments, routes shown at those bays, event times, and dwell data are simulated. Directory entries are public operator names and do not imply participation in the pilot or current service coverage. Historical dwell uses sample completed visits grouped by active route and arrival hour. The demo shows an average when at least three samples are available. Actual ESP32 telemetry, an Android build, and FCM delivery are outside this web demo.
-
-## Operator directory sources
+### Operator directory sources
 
 - [Batangas City Socio-Economic Physical and Political Profile, Table 75](https://batangascity.gov.ph/web/images/SEPPP/SEPPP2023.pdf#page=204)
 - [Batangas City Grand Terminal public route listings](https://busmaps.com/en/philippines/public_transit-stop-Batangas-City-Grand-Terminal-13422762781122382602)
